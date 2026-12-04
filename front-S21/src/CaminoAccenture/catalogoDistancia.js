@@ -2,11 +2,11 @@
 // Verificar aperturas, requisitos específicos y disponibilidad 2027 antes de publicar.
 // Todas las referencias incluidas son programas listados como virtuales/a distancia.
 export const PERFILES={
- liderar:{titulo:"LIDERAR",lema:"Tu camino impulsa a otros.",descripcion:"Te entusiasma coordinar personas, asumir desafíos y hacer que las ideas avancen.",color:"#bc9fea"},
- innovar:{titulo:"INNOVAR",lema:"Tu camino transforma lo posible.",descripcion:"Te atrae descubrir nuevas soluciones, explorar herramientas y cambiar lo establecido.",color:"#80cce5"},
- crecer:{titulo:"CRECER",lema:"Tu camino sigue evolucionando.",descripcion:"Buscás ampliar tus capacidades y sumar oportunidades para tu desarrollo profesional.",color:"#91d3a2"},
- emprender:{titulo:"EMPRENDER",lema:"Tu camino convierte ideas en proyectos.",descripcion:"Te entusiasma impulsar iniciativas, detectar oportunidades y construir algo propio.",color:"#f0c281"},
- especialista:{titulo:"ESPECIALIZARME",lema:"Tu camino profundiza tu talento.",descripcion:"Te interesa dominar conocimientos y sumar herramientas de alto nivel en tu área.",color:"#88a9ed"}
+ liderar:{titulo:"LIDERAR",lema:"Te inspira impulsar a otros.",descripcion:"Disfrutás coordinar personas, asumir desafíos y convertir ideas en acciones.",color:"#bc9fea"},
+ innovar:{titulo:"INNOVAR",lema:"Te motiva crear nuevas soluciones.",descripcion:"Explorás herramientas, cuestionás lo establecido y buscás maneras diferentes de resolver desafíos.",color:"#80cce5"},
+ crecer:{titulo:"CRECER",lema:"Te entusiasma seguir creciendo.",descripcion:"Buscás ampliar tus capacidades y abrir nuevas oportunidades para tu desarrollo profesional.",color:"#91d3a2"},
+ emprender:{titulo:"EMPRENDER",lema:"Te entusiasma transformar ideas en proyectos.",descripcion:"Tenés iniciativa para detectar oportunidades y construir algo propio.",color:"#f0c281"},
+ especialista:{titulo:"ESPECIALIZARME",lema:"Querés llevar tus conocimientos más lejos.",descripcion:"Buscás profundizar en tu área y sumar herramientas para convertirte en referente.",color:"#88a9ed"}
 };
 const lista=[
  ["Ingeniería en Software","Grado","tecnologia",["innovar","especialista","crecer"],"ingenieria-en-software"],
@@ -62,14 +62,16 @@ export const CATALOGO=lista.map(([nombre,tipo,area,perfiles])=>({
  requiereTitulo:["Especialización","Maestría"].includes(tipo),
  // Se informa el requisito con prudencia; cada caso requiere validación académica.
 }));
-const interesPorTrabajo={software:"tecnologia",datos:"tecnologia",consultoria:"negocios",operaciones:"negocios",corporativo:"personas"};
+// El trabajo contextualiza la recomendación, pero no restringe los intereses nuevos.
+// "otra" es una categoría heterogénea: no inferimos un área académica de ella.
+const interesPorTrabajo={software:"tecnologia",datos:"tecnologia",consultoria:"negocios",operaciones:"negocios",corporativo:"negocios"};
 export function recomendarFormaciones(respuestas){
  const area=respuestas.interes,asp=respuestas.aspiracion;
  const tieneTitulo=respuestas.estudios==="universitario";
  const orientacion=tieneTitulo?"Podés explorar también posgrados, sujetos a requisitos de admisión.":respuestas.estudios==="terciario"?"Consultá qué ciclos de complementación o equivalencias aplican a tu título.":respuestas.estudios==="cursando"||respuestas.estudios==="incompleta"?"Consultá reconocimiento de equivalencias para continuar o retomar tus estudios.":"Podés comenzar por propuestas cortas o por carreras de pregrado y grado.";
  const ranking=CATALOGO.filter(p=>tieneTitulo||!p.requiereTitulo).map((p,i)=>{
-  let score=(area!=="indefinido"&&p.area===area?12:0)+(p.perfiles.includes(asp)?5:0)+(p.area===interesPorTrabajo[respuestas.trabajo]?2:0);
-  if(area==="indefinido"&&p.area===interesPorTrabajo[respuestas.trabajo])score+=8;
+  let score=(area!=="indefinido"&&p.area===area?14:0)+(p.perfiles.includes(asp)?5:0)+(p.area===interesPorTrabajo[respuestas.trabajo]?1:0);
+  if(area==="indefinido"&&p.area===interesPorTrabajo[respuestas.trabajo])score+=4;
   if(asp==="especialista"&&["Certificado","Especialización","Maestría"].includes(p.tipo))score+=3;
   if(asp==="emprender"&&p.area==="negocios")score+=3;
   if(asp==="liderar"&&p.area==="personas")score+=3;

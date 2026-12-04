@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import logo from "../assets/logo-blanco-sin-fondo.png";
-import { FiFlag, FiZap, FiTrendingUp, FiCompass, FiAward, FiCode, FiCpu, FiBriefcase, FiSettings, FiUsers, FiGrid, FiBookOpen, FiEdit3, FiRefreshCw, FiLayers, FiCheckCircle, FiMonitor, FiDollarSign, FiHeart, FiMessageCircle, FiFeather, FiHelpCircle } from "react-icons/fi";
+import { FiFlag, FiZap, FiTrendingUp, FiCompass, FiAward, FiCode, FiCpu, FiBriefcase, FiSettings, FiUsers, FiGrid, FiBookOpen, FiEdit3, FiRefreshCw, FiLayers, FiCheckCircle, FiMonitor, FiDollarSign, FiHeart, FiMessageCircle, FiFeather, FiHelpCircle, FiGift } from "react-icons/fi";
+import { FaGraduationCap } from "react-icons/fa";
 import { CAMINO_STEPS } from "./caminoData";
 import { PERFILES, recomendarFormaciones } from "./catalogoDistancia";
 import "./CaminoAccenture.css";
@@ -9,7 +10,7 @@ const API_URL = "https://back.universidadsiglo21online.com";
 const INITIAL_FORM = { nombre:"", apellido:"", email:"", telefono:"", permisoContacto:false, aceptaPrivacidad:false };
 const getOption=(step,id)=>step.choices.find(x=>x.id===id);
 const COLORS=["#28b9ac","#b644c5","#f3a800","#d4004c","#425db2"];
-const FOOT_POSITIONS=[{x:18,y:64},{x:39,y:39},{x:61,y:61},{x:82,y:37}];
+const FOOT_POSITIONS=[{x:18,y:64,angle:65},{x:39,y:39,angle:110},{x:61,y:61,angle:65},{x:82,y:37,angle:105}];
 const START_POSITION={x:5,y:72};
 const OPTION_ICONS={
   liderar:FiFlag, innovar:FiZap, crecer:FiTrendingUp, emprender:FiCompass, especialista:FiAward,
@@ -84,12 +85,12 @@ export function CaminoAccenture(){
   const stageTimer=useRef(null);
   const targetRef=useRef(null);
   const dragRef=useRef(null);
+  const suppressChoiceClickRef=useRef(false);
   const savingRef=useRef(false);
   useEffect(()=>()=>clearTimeout(stageTimer.current),[]);
   const step=CAMINO_STEPS[stepIndex];
   const profile=PERFILES[answers.aspiracion]||PERFILES.crecer;
   const recommendation=recomendarFormaciones(answers);
-  const chosen=s=>getOption(s,answers[s.id]);
 
   async function begin(event){
     event.preventDefault();
@@ -132,7 +133,7 @@ export function CaminoAccenture(){
     finally{savingRef.current=false;}
   }
   function place(id=selected){
-    if(!id||animating)return;
+    if(!id||animating||savingRef.current)return;
     if(!getOption(step,id))return;
     const finalAnswers={...answers,[step.id]:id};
     setAnswers(finalAnswers);setSelected(id);setAnimating(true);
@@ -147,6 +148,7 @@ export function CaminoAccenture(){
     if(animating)return;
     if(event.pointerType==="touch"||event.pointerType==="pen"||event.pointerType==="mouse"){
       event.currentTarget.setPointerCapture(event.pointerId);
+      suppressChoiceClickRef.current=false;
       dragRef.current={id,startX:event.clientX,startY:event.clientY};
       setDrag({id,x:event.clientX,y:event.clientY,moved:false});
       setSelected(id);
@@ -162,10 +164,19 @@ export function CaminoAccenture(){
     if(!current)return;
     dragRef.current=null;setDrag(null);
     const moved=Math.hypot(event.clientX-current.startX,event.clientY-current.startY)>8;
-    if(!moved)return;
+    if(!moved)return; // Un toque normal activa la opción con onClick.
+    suppressChoiceClickRef.current=true; // Evita colocar dos veces al soltar un arrastre.
     const rect=targetRef.current?.getBoundingClientRect();
-    const inside=rect&&event.clientX>=rect.left-22&&event.clientX<=rect.right+22&&event.clientY>=rect.top-22&&event.clientY<=rect.bottom+22;
+    const inside=rect&&event.clientX>=rect.left-28&&event.clientX<=rect.right+28&&event.clientY>=rect.top-28&&event.clientY<=rect.bottom+28;
     if(inside)place(current.id);
+    else setSelected(null);
+  }
+  function chooseByTap(id){
+    if(suppressChoiceClickRef.current){
+      suppressChoiceClickRef.current=false;
+      return;
+    }
+    place(id);
   }
   function reset(){
     clearTimeout(stageTimer.current);dragRef.current=null;savingRef.current=false;
@@ -178,20 +189,33 @@ export function CaminoAccenture(){
       <header className="camino-head"><img src={logo} alt="Universidad Siglo 21" className="camino-logo"/><div className="camino-event">EXPERIENCIA ACCENTURE · 2026</div></header>
 
       {screen==="inicio"&&<section className="camino-panel camino-intro">
-        <div className="camino-eyebrow">POTENCIANDO NUEVOS LIDERAZGOS</div>
-        <h1>CONSTRUÍ <span>TU FUTURO.</span></h1>
-        <p>Cuatro decisiones para descubrir qué te mueve y avanzar hacia tu futuro profesional.</p>
-        <div className="camino-preview-path" aria-label="Cuatro pasos hacia tu futuro">
+        <h1>TU PRÓXIMA META ESTÁ <span>A UN PASO.</span></h1>
+        <p className="camino-intro-context">Una experiencia breve para descubrir nuevas oportunidades de formación según tus intereses.</p>
+        <div className="camino-intro-benefits">
+          <div className="camino-intro-benefit">
+            <CaminoFootprint/>
+            <p>Arrastrá la opción que más te represente y dejá tu huella en el camino.</p>
+          </div>
+          <div className="camino-intro-benefit">
+            <FiGift aria-hidden="true" className="camino-intro-benefit-icon camino-intro-gift-icon"/>
+            <p>Completá el recorrido y llevate un regalo.</p>
+          </div>
+          <div className="camino-intro-benefit">
+            <FaGraduationCap aria-hidden="true" className="camino-intro-benefit-icon camino-intro-graduation-icon"/>
+            <p>Descubrí oportunidades de formación para alcanzar tus metas.</p>
+          </div>
+        </div>
+        <div className="camino-preview-path" aria-label="Cuatro huellas a lo largo del camino hacia tu meta">
           <CaminoForestPath/>
-          {FOOT_POSITIONS.map((pos,i)=><span key={i} className="camino-preview-foot" style={{left:`${pos.x}%`,top:`${pos.y}%`,"--foot-color":COLORS[i]}}><CaminoFootprint/></span>)}
+          {FOOT_POSITIONS.map((pos,i)=><span key={i} className="camino-preview-foot" style={{left:`${pos.x}%`,top:`${pos.y}%`,"--foot-color":COLORS[i],"--foot-rotate":`${pos.angle}deg`}}><CaminoFootprint/></span>)}
           <span className="camino-preview-destination">TU META <FiFlag aria-hidden="true"/></span>
         </div>
-        <button className="camino-primary" onClick={()=>setScreen("registro")}>COMENZAR →</button>
+        <button className="camino-primary" onClick={()=>setScreen("registro")}>¡EMPEZAR!</button>
       </section>}
 
       {screen==="registro"&&<section className="camino-panel">
-        <div className="camino-eyebrow">ANTES DE EMPEZAR</div>
-        <h1 className="camino-question">¿Quién construye este camino?</h1>
+        <div className="camino-eyebrow">Antes de empezar</div>
+        <h1 className="camino-question camino-registration-title">¿DE QUIÉN SON ESTAS <span>HUELLAS?</span></h1>
         <p className="camino-help">Completá tus datos para registrarte en la actividad.</p>
         <form onSubmit={begin} className="camino-form">
           <label>Nombre<input required maxLength="80" value={form.nombre} autoComplete="given-name" onChange={e=>setForm(f=>({...f,nombre:e.target.value}))}/></label>
@@ -201,7 +225,7 @@ export function CaminoAccenture(){
           <label className="camino-check"><input type="checkbox" required checked={form.aceptaPrivacidad} onChange={e=>setForm(f=>({...f,aceptaPrivacidad:e.target.checked}))}/><span>Acepto que Universidad Siglo 21 registre mis datos y respuestas para gestionar esta experiencia y su obsequio.</span></label>
           <label className="camino-check"><input type="checkbox" checked={form.permisoContacto} onChange={e=>setForm(f=>({...f,permisoContacto:e.target.checked}))}/><span>Quiero recibir asesoramiento y novedades académicas por WhatsApp o email. Esta opción es voluntaria y no afecta mi participación.</span></label>
           {error&&<p className="camino-error" role="alert">{error}</p>}
-          <button type="submit" className="camino-primary" disabled={savingRef.current}>CONSTRUIR MI CAMINO →</button>
+          <button type="submit" className="camino-primary" disabled={savingRef.current}>¡EMPEZAR MI RECORRIDO!</button>
         </form>
       </section>}
 
@@ -209,7 +233,7 @@ export function CaminoAccenture(){
         <div className="camino-step-head"><span>{step.eyebrow}</span><span>PASO {stepIndex+1} DE 4</span></div>
         <div className="camino-progress" aria-label={`Etapa ${stepIndex+1} de 4`}>{CAMINO_STEPS.map((s,i)=><span key={s.id} className={i<=stepIndex?"active":""}/>)}</div>
         <h1 className="camino-question">{step.question}</h1>
-        <p className="camino-help">{step.help||"Elegí la respuesta que mejor te representa."}</p>
+        <p className="camino-help">{step.help||"Elegí la respuesta que más te guste."}</p>
         <div className="camino-board" style={{"--track-color":COLORS[stepIndex]}}>
           <div className="camino-board-label">TU RECORRIDO</div>
           <div className="camino-nature-track">
@@ -219,7 +243,7 @@ export function CaminoAccenture(){
               const pos=FOOT_POSITIONS[i];
               return <div key={s.id} ref={active?targetRef:null}
                 className={`camino-foot-step ${answer?"built":""} ${active?"current":""} ${active&&animating?"arriving":""} ${active&&selected?"selected":""}`}
-                style={{left:`${pos.x}%`,top:`${pos.y}%`,"--foot-color":answer?colorDeOpcion(s,answer):active&&selected?colorDeOpcion(s,selected):"#b6c5be"}}
+                style={{left:`${pos.x}%`,top:`${pos.y}%`,"--foot-color":answer?colorDeOpcion(s,answer):active&&selected?colorDeOpcion(s,selected):"#b6c5be","--foot-rotate":`${pos.angle}deg`}}
                 aria-label={active?"Soltá aquí tu próximo paso":answer?"Paso completado":"Paso pendiente"}>
                 <CaminoFootprint/>
               </div>;
@@ -238,22 +262,22 @@ export function CaminoAccenture(){
               </svg>
             </div>
           </div>
-          <p className="camino-road-caption">{animating?"¡Un paso más en tu camino!":drag?.moved?"Soltá tu elección sobre la huella iluminada.":"Elegí una respuesta y tocá «Dar mi paso», o arrastrala hasta la huella."}</p>
+          <p className="camino-road-caption" aria-live="polite">{animating?"¡Muy bien! Tu paso ya está marcado.":drag?.moved?"¡Soltala sobre la huella que brilla!":"La huella que brilla indica dónde dejar tu respuesta."}</p>
         </div>
+        <div className="camino-choice-help"><strong>ARRASTRÁ UNA OPCIÓN HASTA LA HUELLA</strong><span>O tocá la opción para avanzar.</span></div>
         <div className="camino-choices">
           {step.choices.map((option,i)=><button key={option.id} type="button"
             className={`camino-choice ${selected===option.id?"picked":""}`}
             style={{"--choice-color":COLORS[i%COLORS.length],"--choice-ink":i%COLORS.length===2?"#123835":"#ffffff"}}
-            onClick={()=>!animating&&setSelected(option.id)}
+            onClick={()=>chooseByTap(option.id)}
             onPointerDown={e=>pointerDown(e,option.id)}
             onPointerMove={pointerMove} onPointerUp={pointerUp}
-            onPointerCancel={()=>{dragRef.current=null;setDrag(null)}}
+            onPointerCancel={()=>{dragRef.current=null;suppressChoiceClickRef.current=true;setDrag(null);setSelected(null)}}
             disabled={animating}>
             <span className="camino-piece-mark" aria-hidden="true"><OpcionIcono id={option.id}/></span><span>{option.label}</span>
           </button>)}
         </div>
         {drag?.moved&&<div className="camino-drag-ghost" style={{left:drag.x,top:drag.y,background:colorDeOpcion(step,drag.id)}} aria-hidden="true"><OpcionIcono id={drag.id}/></div>}
-        <button className="camino-primary" disabled={!selected||animating} onClick={()=>place()}>{animating?"AVANZANDO...":"DAR MI PASO →"}</button>
         {stepIndex>0&&!animating&&<button className="camino-link" onClick={()=>{const prev=CAMINO_STEPS[stepIndex-1].id;setAnswers(a=>{const b={...a};delete b[prev];return b});setStepIndex(i=>i-1);setSelected(null)}}>← Volver a la decisión anterior</button>}
       </section>}
 
@@ -270,23 +294,18 @@ export function CaminoAccenture(){
       </section>}
 
       {screen==="recompensa"&&<section className="camino-panel camino-reward-screen">
-        <div className="camino-reward-icon" aria-hidden="true">★</div>
-        <div className="camino-eyebrow">¡DESAFÍO COMPLETADO!</div>
-        <h1>¡TU CAMINO TIENE <span>RECOMPENSA!</span></h1>
-        <p>Acercate a nuestro stand, decinos tu <b>nombre y apellido</b> y retirá tu regalo por participar.</p>
-        <button type="button" className="camino-primary" onClick={()=>{setScreen("resultado");window.scrollTo({top:0,behavior:"smooth"});}}>VER MI RESULTADO →</button>
+        <div className="camino-reward-icon" aria-hidden="true"><FiGift/></div>
+        <h1>RECORRIDO COMPLETADO</h1>
+        <h2>TU REGALO TE ESPERA</h2>
+        <p>Acercate a nuestro stand y decinos tu nombre y apellido para retirarlo.</p>
+        <button type="button" className="camino-primary" onClick={()=>{setScreen("resultado");window.scrollTo({top:0,behavior:"smooth"});}}>DESCUBRIR MI RESULTADO →</button>
       </section>}
 
       {screen==="resultado"&&<section className="camino-panel camino-results" style={{"--profile-color":profile.color}}>
-        <div className="camino-eyebrow">TU CAMINO PROFESIONAL</div>
-        <div className="camino-profile"><span>EL CAMINO QUE ELEGISTE</span><h1>{profile.titulo}</h1><strong>{profile.lema}</strong><p>{profile.descripcion}</p></div>
-        <p className="camino-help">{form.nombre}, este resultado se basa en tus decisiones y te propone opciones para explorar, no es un diagnóstico de personalidad.</p>
-        <div className="camino-result-path">
-          {CAMINO_STEPS.map(s=><div className="camino-result-chip" key={s.id}>
-            <small>{s.eyebrow}</small>
-            <span>{chosen(s)?.label}</span>
-          </div>)}
-        </div>
+        <div className="camino-eyebrow">TU PERFIL</div>
+        <div className="camino-profile"><h1>{profile.titulo}</h1><strong>{profile.lema}</strong><p>{profile.descripcion}</p></div>
+        <p className="camino-result-personal">{form.nombre}, descubrí las oportunidades de formación que pueden acercarte a tu próxima meta.</p>
+        <p className="camino-result-disclaimer">Este perfil es orientativo y se basa en tus respuestas.</p>
         <h2>Tu próximo paso puede empezar acá</h2>
         <p className="camino-help">{recommendation.orientacion}</p>
         {recommendation.opciones.map(item=><div key={item.nombre} className="camino-reco">
@@ -297,19 +316,20 @@ export function CaminoAccenture(){
         <div className="camino-perk">
           <span className="camino-perk-eyebrow">BENEFICIO EXCLUSIVO ACCENTURE</span>
           <strong className="camino-perk-total">40% OFF EN ARANCELES</strong>
+          <p className="camino-perk-eligibility">Exclusivo para nuevos alumnos que se inscriban para comenzar en marzo de 2027.</p>
           <p className="camino-perk-summary">
             <b>20% Accenture</b> (10% por convenio + 10% EXTRA por haber construido tu camino)
             <span className="camino-perk-plus"> + </span>
             <b>20% por inscripción temprana.</b>
           </p>
           <p className="camino-perk-action">Guardá una captura de esta pantalla y contactanos dentro de los próximos <b>7 días</b> para gestionar tu inscripción con nuestros asesores.</p>
-          <p className="camino-perk-terms">Beneficio exclusivo para inscripciones gestionadas a través de nuestros asesores de Universidad Siglo 21. Sujeto a vigencia, programas alcanzados y condiciones comerciales aplicables.</p>
+          <p className="camino-perk-terms">Beneficio exclusivo para inscripciones gestionadas a través de nuestros asesores de Universidad Siglo 21 Mar del Plata. Sujeto a vigencia, programas alcanzados y condiciones comerciales aplicables.</p>
         </div>
         <div className="camino-contacto">
           <h2>¿Querés aprovechar tu beneficio?</h2>
           <p>Universidad Siglo 21 · Mar del Plata</p>
-          <a className="camino-contacto-link" href="https://wa.me/5492235501021?text=Hola%2C%20particip%C3%A9%20de%20Constru%C3%AD%20tu%20futuro%20en%20Accenture%20y%20quiero%20activar%20el%20beneficio%20especial%20de%20inscripci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Enviar consulta por WhatsApp al 223 550 1021">
-            QUIERO ACTIVAR MI BENEFICIO · 223 550 1021
+          <a className="camino-contacto-link" href="https://wa.me/5492235501021?text=Hola%2C%20particip%C3%A9%20de%20la%20experiencia%20%C2%ABTu%20pr%C3%B3xima%20meta%20est%C3%A1%20a%20un%20paso%C2%BB%20en%20Accenture%20y%20quiero%20acceder%20a%20mi%20beneficio%20especial%20de%20inscripci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Enviar consulta por WhatsApp al 223 550 1021">
+            QUIERO MI BENEFICIO
           </a>
         </div>
         <div className="camino-compartir">

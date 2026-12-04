@@ -757,6 +757,11 @@
   border-radius:13px;
   padding:18px;
 }
+.camino-page .camino-perk .camino-perk-eligibility{
+  margin:12px 0 3px;
+  color:#e5fff0;
+  font:700 13px/1.5 "DM Sans",sans-serif;
+}
 .camino-page .camino-contacto,
 .camino-page .camino-compartir{
   background:#ffffff09;
@@ -781,4 +786,211 @@
   .camino-page .camino-piece-mark svg{width:22px;height:22px}
   .camino-page .camino-preview-destination,
   .camino-page .camino-path-destination{font-size:9px;gap:4px;padding:6px}
+}
+
+/* Pisadas orientadas hacia la derecha siguiendo cada curva del sendero */
+.camino-preview-foot .camino-shoeprints,
+.camino-foot-step .camino-shoeprints{
+  transform:rotate(var(--foot-rotate,90deg));
+  transform-origin:50% 50%;
+}
+/* Explicación simple del propósito del juego desde la portada */
+.camino-page .camino-intro .camino-intro-reward{
+  margin:-4px 0 18px;
+  padding:12px 14px;
+  background:#ffffff0b;
+  border-left:3px solid var(--camino-accent);
+  border-radius:0 10px 10px 0;
+  font-size:13px;
+  line-height:1.55;
+  color:#e3f4eb;
+}
+.camino-intro-reward strong{
+  color:#a6efc7;
+  font-weight:800;
+}
+/* Una sola instrucción, visible encima de las opciones */
+.camino-choice-help{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  margin:17px 0 10px;
+  padding:0 2px;
+}
+.camino-choice-help strong{
+  font:800 13px/1.3 "DM Sans",sans-serif;
+  color:#aff1d0;
+  letter-spacing:.01em;
+}
+.camino-choice-help span{
+  font:500 13px/1.4 "DM Sans",sans-serif;
+  color:#dcece5;
+}
+.camino-page .camino-choices{margin-top:8px}
+.camino-page .camino-choice{cursor:grab;touch-action:none}
+.camino-page .camino-choice:active{cursor:grabbing}
+.camino-page .camino-choice:focus-visible{
+  outline:3px solid #e3fcee;
+  outline-offset:3px;
+}
+@media(max-width:410px){
+ .camino-choice-help strong{font-size:12px}
+ .camino-choice-help span{font-size:12px}
+ .camino-page .camino-intro .camino-intro-reward{font-size:12px}
+}
+
+/* Portada: mensaje breve con tres motivos para recorrer el camino */
+.camino-page .camino-intro h1{
+  margin:18px 0 20px;
+  max-width:490px;
+  font-size:clamp(28px,7.3vw,43px);
+}
+.camino-intro-benefits{
+  display:grid;
+  gap:15px;
+  margin:4px 0 22px;
+  padding:16px 0 0;
+  border-top:1px solid #ffffff2c;
+}
+.camino-intro-benefit{
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr);
+  align-items:center;
+  gap:13px;
+}
+.camino-page .camino-intro-benefit p{
+  margin:0;
+  font-size:14px;
+  line-height:1.5;
+  color:#f0fbf5;
+}
+.camino-intro-benefit .camino-shoeprints{
+  width:32px;
+  height:29px;
+  color:#28b9ac;
+  transform:rotate(90deg);
+}
+.camino-intro-benefit-icon{
+  width:28px;
+  height:28px;
+  color:#85e4b9;
+  justify-self:center;
+}
+.camino-intro-gift-icon{color:#f3a800}
+.camino-intro-graduation-icon{color:#b644c5}
+.camino-page .camino-intro .camino-preview-path{
+  margin:12px 0 21px;
+}
+@media(max-width:410px){
+  .camino-intro-benefits{gap:12px;margin-bottom:17px}
+  .camino-intro-benefit{grid-template-columns:29px minmax(0,1fr);gap:10px}
+  .camino-page .camino-intro-benefit p{font-size:13px}
+  .camino-intro-benefit-icon{width:24px;height:24px}
+  .camino-intro-benefit .camino-shoeprints{width:28px;height:25px}
+}
+
+/* Contexto de la experiencia: breve, legible y separado de los beneficios */
+.camino-page .camino-intro .camino-intro-context{
+  margin:-7px 0 19px;
+  color:#d4eadf;
+  font-size:15px;
+  line-height:1.55;
+  max-width:470px;
+}
+@media(max-width:410px){
+  .camino-page .camino-intro .camino-intro-context{
+    margin:-4px 0 16px;
+    font-size:14px;
+  }
+}
+
+/* El tramo resaltado del título conserva exactamente la misma tipografía y peso. */
+.camino-page .camino-intro h1 span{
+  font-family:inherit;
+  font-weight:inherit;
+  font-size:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+}
+
+/* Registro: destacar HUELLAS sin alterar grosor ni tipografía del título. */
+.camino-page .camino-registration-title span{
+  color:#7bdcad;
+  font-family:inherit;
+  font-weight:inherit;
+  font-size:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+}
+
+/* Subtítulo del registro: legible sin competir con el título principal. */
+.camino-page .camino-panel .camino-eyebrow:has(+ .camino-registration-title){
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.015em;
+}
+
+/* Recompensa: títulos uniformes, regalo protagonista y jerarquía clara */
+.camino-page .camino-reward-icon{
+  background:#8be4b7;
+  color:#10443e;
+  box-shadow:none;
+}
+.camino-page .camino-reward-icon svg{
+  width:35px;
+  height:35px;
+}
+.camino-page .camino-reward-screen h1,
+.camino-page .camino-reward-screen h2{
+  font-family:Montserrat,"DM Sans",sans-serif;
+  font-weight:800;
+  letter-spacing:-.035em;
+  line-height:1.15;
+}
+.camino-page .camino-reward-screen h1{
+  color:#ffffff;
+  font-size:clamp(24px,5.8vw,32px);
+  margin:0 0 10px;
+}
+.camino-page .camino-reward-screen h2{
+  color:#86e4b7;
+  font-size:clamp(23px,5.5vw,30px);
+  margin:0 0 20px;
+}
+.camino-page .camino-reward-screen>p{
+  margin:0 0 24px;
+}
+
+/* Inicio de resultados: un solo encabezado y lectura de perfil clara */
+.camino-page .camino-results > .camino-eyebrow{
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.025em;
+}
+.camino-page .camino-results .camino-profile{
+  margin:12px 0 14px;
+}
+.camino-page .camino-results .camino-profile h1{
+  margin:0 0 10px;
+}
+.camino-page .camino-results .camino-profile strong{
+  display:block;
+  color:#b9f0d5;
+  font-size:clamp(15px,3.5vw,18px);
+  margin-bottom:9px;
+}
+.camino-page .camino-results .camino-profile p{
+  margin:0;
+}
+.camino-page .camino-result-personal{
+  margin:12px 0 6px;
+  font-size:14px;
+  line-height:1.55;
+  color:#f0fff7;
+}
+.camino-page .camino-result-disclaimer{
+  margin:0 0 18px;
+  color:#bcd7cd;
+  font-size:12px;
+  line-height:1.45;
 }
