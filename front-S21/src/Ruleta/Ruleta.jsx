@@ -53,6 +53,7 @@ export function Ruleta({
   preguntasPorCategoria = {},
   onFinalizarParticipacion = null,
   habilitada = true,
+  edicionAzul = false,
 }) {
   const [rotation, setRotation] = useState(0);
   const [girando, setGirando] = useState(false);
@@ -332,9 +333,11 @@ export function Ruleta({
 
       "Doble chance": {
         tipo: "categoria-aleatoria",
-        titulo: "¡Felicitaciones! Ganaste doble premio",
+        titulo: edicionAzul ? "¡Doble chance!" : "¡Felicitaciones! Ganaste doble premio",
         descripcion:
-          "Tu próximo desafío vale doble. Presioná el botón y descubrí qué categoría te toca.",
+          edicionAzul
+            ? "Tenés una nueva oportunidad de responder. Descubrí qué categoría te toca."
+            : "Tu próximo desafío vale doble. Presioná el botón y descubrí qué categoría te toca.",
         textoBoton: "Descubrir categoría",
       },
 
