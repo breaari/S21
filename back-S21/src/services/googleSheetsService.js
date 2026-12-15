@@ -56,9 +56,9 @@ const guardarParticipanteEnSheet = async (
   await sheets.spreadsheets.values.append({
     spreadsheetId: SPREADSHEET_ID,
 
-    range: `${SHEET_NAME}!A:G`,
+    range: `${SHEET_NAME}!A:K`,
 
-    valueInputOption: "USER_ENTERED",
+    valueInputOption: "RAW",
 
     requestBody: {
       values: [
@@ -70,6 +70,10 @@ const guardarParticipanteEnSheet = async (
           participante.correo,
           participante.telefono,
           participante.localidad,
+          participante.estudiosUniversitarios || "",
+          participante.interesFormacion || "",
+          (participante.areasInteres || []).join(", "),
+          participante.tipoFormacion || "",
         ],
       ],
     },
