@@ -46,7 +46,7 @@ export const bancoAzul = {
       "tipo": "verdadero-falso",
       "pregunta": "Cambiarte de universidad implica perder todas las materias que ya tenés aprobadas.",
       "respuestaCorrecta": false,
-      "explicacion": "¡No tenés que volver a empezar de cero! En Siglo 21 el trámite de equivalencias es gratuito y permite evaluar las materias que ya aprobaste para que puedas continuar tu formación aprovechando lo que aprendiste."
+      "explicacion": "¡No tenés que empezar de cero! En Siglo 21 el trámite de equivalencias es completamente gratuito y, si contamos con un predictamen, en solo 72 horas podés tener las materias reconocidas en tu legajo. ¡Aprovechá lo que ya estudiaste y seguí avanzando hacia tu título!"
     },
     {
       "id": "az-vf-08",
@@ -60,14 +60,14 @@ export const bancoAzul = {
       "tipo": "verdadero-falso",
       "pregunta": "En Siglo 21 podés aprobar materias sin rendir un examen final.",
       "respuestaCorrecta": true,
-      "explicacion": "¡Un examen final menos! En Siglo 21 podés promocionar determinadas materias si cumplís con los requisitos durante el cursado. Así, tu esfuerzo a lo largo del período tiene su recompensa."
+      "explicacion": "¡Podés aprobar todas tus materias sin rendir finales! En Siglo 21, todas las materias son promocionables si cumplís con los requisitos académicos durante el cursado. ¡Tu esfuerzo a lo largo del cuatrimestre tiene su recompensa!"
     },
     {
       "id": "az-vf-16",
       "tipo": "verdadero-falso",
       "pregunta": "En Siglo 21 podés rendir exámenes los sábados.",
       "respuestaCorrecta": true,
-      "explicacion": "¡También los sábados! Siglo 21 ofrece alternativas de turnos para que puedas organizar tus exámenes junto con el trabajo y tus actividades. Consultá con nuestro equipo de Azul los horarios disponibles para tu modalidad."
+      "explicacion": "¡También los sábados! En Siglo 21 tenés la flexibilidad de elegir cuándo rendir tus exámenes, para que puedas organizar tu carrera sin dejar de lado el trabajo, la familia y tus actividades."
     },
     {
       "id": "az-vf-38",
@@ -81,7 +81,7 @@ export const bancoAzul = {
     {
       "id": "az-mc-01",
       "tipo": "multiple-choice",
-      "pregunta": "¿Con qué carrera podrías trabajar en petróleo, energía y exploración del suelo?",
+      "pregunta": "¿Qué carrera se especializa en la exploración del subsuelo y el aprovechamiento de recursos como el petróleo y el gas?",
       "opciones": [
         {
           "id": "a",
@@ -93,11 +93,11 @@ export const bancoAzul = {
         },
         {
           "id": "c",
-          "texto": "Logística Global"
+          "texto": "Administración Agraria"
         },
         {
           "id": "d",
-          "texto": "Ingeniería en Software"
+          "texto": "Higiene y Seguridad Laboral"
         }
       ],
       "respuestaCorrecta": "b",
@@ -106,7 +106,7 @@ export const bancoAzul = {
     {
       "id": "az-mc-02",
       "tipo": "multiple-choice",
-      "pregunta": "¿Qué carrera utiliza datos y tecnología para mejorar cultivos y producción agrícola?",
+      "pregunta": "¿Qué carrera se especializa en aplicar herramientas informáticas, sensores y análisis de datos a la producción agrícola?",
       "opciones": [
         {
           "id": "a",
@@ -114,11 +114,11 @@ export const bancoAzul = {
         },
         {
           "id": "b",
-          "texto": "Administración"
+          "texto": "Administración Agraria"
         },
         {
           "id": "c",
-          "texto": "Comercio Internacional"
+          "texto": "Negocios Agroecológicos"
         },
         {
           "id": "d",
@@ -131,15 +131,15 @@ export const bancoAzul = {
     {
       "id": "az-mc-03",
       "tipo": "multiple-choice",
-      "pregunta": "¿Qué carrera se relaciona con encuestas, estadísticas y predicción de resultados?",
+      "pregunta": "¿Qué carrera combina estadística, programación e inteligencia artificial para descubrir patrones y predecir resultados a partir de grandes volúmenes de datos?",
       "opciones": [
         {
           "id": "a",
-          "texto": "Publicidad"
+          "texto": "Finanzas"
         },
         {
           "id": "b",
-          "texto": "Relaciones Internacionales"
+          "texto": "Actuario"
         },
         {
           "id": "c",
@@ -147,11 +147,11 @@ export const bancoAzul = {
         },
         {
           "id": "d",
-          "texto": "Gestión Turística"
+          "texto": "Inteligencia de Negocios Digitales"
         }
       ],
       "respuestaCorrecta": "c",
-      "explicacion": "¿Cómo sabe una plataforma qué serie recomendarte o una empresa qué productos podría vender más? Ciencia de Datos te enseña a encontrar patrones y transformar grandes cantidades de información en decisiones."
+      "explicacion": "¿Cómo sabe Netflix qué serie recomendarte o una empresa qué productos podría vender más? Con Ciencia de Datos podés aprender a encontrar patrones y transformar grandes cantidades de información en decisiones."
     },
     {
       "id": "az-mc-06",
@@ -160,7 +160,7 @@ export const bancoAzul = {
       "opciones": [
         {
           "id": "a",
-          "texto": "Contador"
+          "texto": "Licenciado en Finanzas"
         },
         {
           "id": "b",
@@ -168,11 +168,11 @@ export const bancoAzul = {
         },
         {
           "id": "c",
-          "texto": "Escribano"
+          "texto": "Contador Público"
         },
         {
           "id": "d",
-          "texto": "Martillero"
+          "texto": "Licenciado en Ciencia de Datos"
         }
       ],
       "respuestaCorrecta": "b",
@@ -181,15 +181,15 @@ export const bancoAzul = {
     {
       "id": "az-mc-07",
       "tipo": "multiple-choice",
-      "pregunta": "¿Qué carrera podrías estudiar si quisieras dirigir un club de fútbol?",
+      "pregunta": "¿Qué carrera te prepara específicamente para administrar y dirigir instituciones deportivas, como un club de fútbol?",
       "opciones": [
         {
           "id": "a",
-          "texto": "Gestión Turística"
+          "texto": "Dirección de Protocolo, Organización de Eventos y Relaciones Públicas"
         },
         {
           "id": "b",
-          "texto": "Recursos Humanos"
+          "texto": "Administración"
         },
         {
           "id": "c",
@@ -197,7 +197,7 @@ export const bancoAzul = {
         },
         {
           "id": "d",
-          "texto": "Relaciones Internacionales"
+          "texto": "Comercialización (Marketing)"
         }
       ],
       "respuestaCorrecta": "c",
@@ -214,7 +214,7 @@ export const bancoAzul = {
         },
         {
           "id": "b",
-          "texto": "Criminología"
+          "texto": "Criminología y Seguridad"
         },
         {
           "id": "c",
@@ -222,7 +222,7 @@ export const bancoAzul = {
         },
         {
           "id": "d",
-          "texto": "Recursos Humanos"
+          "texto": "Gestión de Recursos Humanos"
         }
       ],
       "respuestaCorrecta": "a",
@@ -231,7 +231,7 @@ export const bancoAzul = {
     {
       "id": "az-mc-10",
       "tipo": "multiple-choice",
-      "pregunta": "¿Qué carrera te permitiría gestionar la exportación de productos de una empresa de Azul?",
+      "pregunta": "¿Qué carrera te permitiría especializarte en operaciones de importación y exportación de productos de una empresa de Azul?",
       "opciones": [
         {
           "id": "a",
@@ -243,7 +243,7 @@ export const bancoAzul = {
         },
         {
           "id": "c",
-          "texto": "Marketing"
+          "texto": "Logística Global"
         },
         {
           "id": "d",
@@ -256,7 +256,7 @@ export const bancoAzul = {
     {
       "id": "az-mc-13",
       "tipo": "multiple-choice",
-      "pregunta": "¿Qué carrera podrías estudiar si quisieras especializarte en el diseño de estrategias para potenciar los destinos turísticos?",
+      "pregunta": "¿Qué carrera se especializa en el desarrollo de destinos turísticos y el diseño de experiencias para visitantes?",
       "opciones": [
         {
           "id": "a",
@@ -264,11 +264,11 @@ export const bancoAzul = {
         },
         {
           "id": "b",
-          "texto": "Comercio Internacional"
+          "texto": "Comercialización (Marketing)"
         },
         {
           "id": "c",
-          "texto": "Logística Global"
+          "texto": "Relaciones Públicas e Institucionales"
         },
         {
           "id": "d",
@@ -285,7 +285,7 @@ export const bancoAzul = {
       "opciones": [
         {
           "id": "a",
-          "texto": "Gestión de Recursos Humanos"
+          "texto": "Psicopedagogía"
         },
         {
           "id": "b",
@@ -293,11 +293,11 @@ export const bancoAzul = {
         },
         {
           "id": "c",
-          "texto": "Psicopedagogía"
+          "texto": "Educación"
         },
         {
           "id": "d",
-          "texto": "Diseño y Animación Digital"
+          "texto": "Inteligencia Artificial y Robótica"
         }
       ],
       "respuestaCorrecta": "b",
@@ -306,7 +306,7 @@ export const bancoAzul = {
     {
       "id": "az-mc-15",
       "tipo": "multiple-choice",
-      "pregunta": "¿Qué carrera se especializa en la creación de conceptos creativos, eslóganes y mensajes para campañas publicitarias?",
+      "pregunta": "¿Qué carrera tiene como eje central la creatividad y el desarrollo de conceptos y mensajes para campañas publicitarias?",
       "opciones": [
         {
           "id": "a",
@@ -322,7 +322,7 @@ export const bancoAzul = {
         },
         {
           "id": "d",
-          "texto": "Relaciones Públicas"
+          "texto": "Relaciones Públicas e Institucionales"
         }
       ],
       "respuestaCorrecta": "b",
@@ -355,7 +355,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 115,
       "unidad": "carreras",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "¡Alrededor de 115 propuestas! Entre tecnicaturas, carreras de grado y posgrados, Siglo 21 ofrece caminos para perfiles e intereses muy diferentes. Acercate a nuestro equipo de Azul para descubrir cuáles están disponibles para vos."
+      "explicacion": "¡Alrededor de 115 propuestas académicas! Entre tecnicaturas, carreras de grado y posgrados, en Siglo 21 tenés un mundo de posibilidades para formarte en lo que te apasiona y construir tu futuro profesional."
     },
     {
       "id": "az-ap-05",
