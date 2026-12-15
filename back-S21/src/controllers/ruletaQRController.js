@@ -8,6 +8,10 @@ const crearParticipante = ({
   correo,
   telefono,
   localidad,
+  estudiosUniversitarios = "",
+  interesFormacion = "",
+  areasInteres = [],
+  tipoFormacion = "",
 }) => {
   if (
     !nombre?.trim() ||
@@ -19,6 +23,27 @@ const crearParticipante = ({
     throw new Error("Faltan campos obligatorios");
   }
 
+  const estudiosValidos = ["¡Sí! Completos 🙌", "Sí, pero incompletos 📚", "Aún no 🌱"];
+  const interesesValidos = ["¡Sí! 🚀", "Lo estoy evaluando 🤔", "No por el momento 🙂"];
+  const areasValidas = ["Tecnología", "Negocios y Administración", "Derecho", "Salud y Bienestar",
+    "Diseño y Comunicación", "Educación", "Ambiente y Sustentabilidad", "Industria", "Otra", "Todavía no lo sé"];
+  const tiposValidos = ["Tecnicatura", "Licenciatura", "Curso corto", "Diplomatura", "Todavía no lo sé"];
+
+  // Compatibilidad con formularios publicados antes de esta actualización.
+  if (!Array.isArray(areasInteres)) throw new Error("Áreas de interés inválidas");
+  const tieneSegmentacion = Boolean(estudiosUniversitarios || interesFormacion || areasInteres.length || tipoFormacion);
+  const requiereDetalle = interesFormacion !== "No por el momento 🙂";
+  if (tieneSegmentacion && (
+    !estudiosValidos.includes(estudiosUniversitarios) ||
+    !interesesValidos.includes(interesFormacion) ||
+    (requiereDetalle && (
+      !tiposValidos.includes(tipoFormacion) ||
+      !areasInteres.length ||
+      areasInteres.some((area) => !areasValidas.includes(area)) ||
+      (areasInteres.includes("Todavía no lo sé") && areasInteres.length !== 1)
+    ))
+  )) throw new Error("Completá las preguntas sobre formación");
+
   const participante = {
     id: crypto.randomUUID(),
     nombre: nombre.trim(),
@@ -26,6 +51,10 @@ const crearParticipante = ({
     correo: correo.trim().toLowerCase(),
     telefono: telefono.trim(),
     localidad: localidad.trim(),
+    estudiosUniversitarios,
+    interesFormacion,
+    areasInteres: requiereDetalle ? [...new Set(areasInteres)] : [],
+    tipoFormacion: requiereDetalle ? tipoFormacion : "",
     estado: "pendiente",
     creadoEn: new Date().toISOString(),
     iniciadoEn: null,
