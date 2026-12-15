@@ -14,7 +14,7 @@ const API_URL =
       ? "https://back.universidadsiglo21online.com"
       : `http://${window.location.hostname}:3003`;
 
-export function GirarQR() {
+export function GirarQR({ preguntasPorCategoria = preguntasHighSchool, edicionAzul = false }) {
   const [participante, setParticipante] = useState(null);
 
   const [esperando, setEsperando] = useState(0);
@@ -134,7 +134,8 @@ export function GirarQR() {
     <div className="qr-game-page">
       <main className="qr-game-wheel">
         <Ruleta
-          preguntasPorCategoria={preguntasHighSchool}
+          preguntasPorCategoria={preguntasPorCategoria}
+          edicionAzul={edicionAzul}
           habilitada={Boolean(participante)}
           onFinalizarParticipacion={finalizarTurno}
         />
@@ -147,7 +148,7 @@ export function GirarQR() {
           <h1>
             ESCANEÁ.
             <br />
-            <span>GIRÁ. GANÁ.</span>
+            <span>{edicionAzul ? "GIRÁ. JUGÁ." : "GIRÁ. GANÁ."}</span>
           </h1>
 
           <p>Completá tus datos y esperá tu turno.</p>
