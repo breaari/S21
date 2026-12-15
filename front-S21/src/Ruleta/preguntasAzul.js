@@ -11,70 +11,70 @@ export const bancoAzul = {
       "tipo": "verdadero-falso",
       "pregunta": "En Azul se puede estudiar Bioinformática.",
       "respuestaCorrecta": true,
-      "explicacion": "La Bioinformática integra biología, informática y análisis de datos para investigar, entre otras cosas, la información genética."
+      "explicacion": "¡Sí! Podés estudiar la Licenciatura en Bioinformática en nuestro Centro de Aprendizaje Universitario de Azul. La carrera dura 4 años, se cursa en modalidad a distancia y comienza en marzo de 2027."
     },
     {
       "id": "az-vf-02",
       "tipo": "verdadero-falso",
       "pregunta": "Para obtener un título universitario tenés que estudiar al menos cuatro años.",
       "respuestaCorrecta": false,
-      "explicacion": "Las tecnicaturas universitarias ofrecen recorridos más cortos: algunas duran dos años y medio."
+      "explicacion": "En Universidad Siglo 21 podés obtener un título de Técnico Universitario en solo 2 años y medio y comenzar a desarrollarte profesionalmente."
     },
     {
       "id": "az-vf-03",
       "tipo": "verdadero-falso",
       "pregunta": "En Azul se puede estudiar Inteligencia Artificial y Robótica.",
       "respuestaCorrecta": true,
-      "explicacion": "Esta formación combina programación, automatización y sistemas inteligentes para resolver problemas reales."
+      "explicacion": "¡Sí! Podés estudiar la Licenciatura en Inteligencia Artificial y Robótica en nuestro Centro de Aprendizaje Universitario de Azul. La carrera dura 4 años, se cursa en modalidad a distancia y su próximo inicio de clases es en marzo de 2027."
     },
     {
       "id": "az-vf-04",
       "tipo": "verdadero-falso",
       "pregunta": "Para comenzar una carrera universitaria necesitás tener conocimientos previos sobre esa profesión.",
       "respuestaCorrecta": false,
-      "explicacion": "Los planes de estudio incorporan contenidos progresivamente, desde los fundamentos de cada disciplina."
+      "explicacion": "¡No necesitás saber para empezar! La universidad es justamente el lugar donde vas a adquirir los conocimientos y desarrollar las habilidades para convertirte en el profesional que querés ser. ¡Lo importante es animarte a dar el primer paso!"
     },
     {
       "id": "az-vf-05",
       "tipo": "verdadero-falso",
       "pregunta": "Todas las carreras universitarias incluyen matemática.",
       "respuestaCorrecta": false,
-      "explicacion": "Los contenidos dependen de cada plan de estudios; hay propuestas centradas en comunicación, derecho y otras disciplinas."
+      "explicacion": "¿Los números no son lo tuyo? ¡No dejes que eso te aleje de la universidad! En Siglo 21 hay carreras con perfiles muy diferentes. Podés explorar sus planes de estudio y encontrar una que vaya con tus intereses."
     },
     {
       "id": "az-vf-07",
       "tipo": "verdadero-falso",
       "pregunta": "Cambiarte de universidad implica perder todas las materias que ya tenés aprobadas.",
       "respuestaCorrecta": false,
-      "explicacion": "Siglo 21 permite solicitar equivalencias. Se evalúan los estudios previos para determinar qué materias pueden reconocerse."
+      "explicacion": "¡No tenés que volver a empezar de cero! En Siglo 21 el trámite de equivalencias es gratuito y permite evaluar las materias que ya aprobaste para que puedas continuar tu formación aprovechando lo que aprendiste."
     },
     {
       "id": "az-vf-08",
       "tipo": "verdadero-falso",
       "pregunta": "En Siglo 21 podés adelantar materias durante las vacaciones de verano.",
       "respuestaCorrecta": true,
-      "explicacion": "El cursado intensivo de verano permite adelantar materias habilitadas, según la oferta y las condiciones académicas."
+      "explicacion": "¿Sabías que podés aprovechar el verano para acercarte un poco más a tu título? En Siglo 21 existen cursados intensivos que te permiten adelantar materias habilitadas y avanzar en tu carrera."
     },
     {
       "id": "az-vf-09",
       "tipo": "verdadero-falso",
       "pregunta": "En Siglo 21 podés aprobar materias sin rendir un examen final.",
       "respuestaCorrecta": true,
-      "explicacion": "La promoción permite aprobar determinadas materias sin final cuando se cumplen los requisitos de cursado y evaluación."
+      "explicacion": "¡Un examen final menos! En Siglo 21 podés promocionar determinadas materias si cumplís con los requisitos durante el cursado. Así, tu esfuerzo a lo largo del período tiene su recompensa."
     },
     {
       "id": "az-vf-16",
       "tipo": "verdadero-falso",
       "pregunta": "En Siglo 21 podés rendir exámenes los sábados.",
       "respuestaCorrecta": true,
-      "explicacion": "La disponibilidad de turnos depende de la modalidad, el calendario y el centro. Consultá las opciones con el equipo de Azul."
+      "explicacion": "¡También los sábados! Siglo 21 ofrece alternativas de turnos para que puedas organizar tus exámenes junto con el trabajo y tus actividades. Consultá con nuestro equipo de Azul los horarios disponibles para tu modalidad."
     },
     {
       "id": "az-vf-38",
       "tipo": "verdadero-falso",
       "pregunta": "En Azul se puede estudiar la Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos.",
       "respuestaCorrecta": true,
-      "explicacion": "Esta carrera combina diseño de experiencias interactivas, programación y creatividad para desarrollar videojuegos."
+      "explicacion": "¡De jugar videojuegos a crear los tuyos! En nuestro Centro de Aprendizaje Universitario de Azul podés estudiar la Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos y obtener tu título en 2 años y medio."
     }
   ],
   "Multiple choice": [
@@ -101,7 +101,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "b",
-      "explicacion": "Hidrocarburos y Geociencias estudia los recursos energéticos, el suelo y el subsuelo, y permite participar en proyectos de exploración."
+      "explicacion": "¡No todo el mundo conoce esta carrera! Hidrocarburos y Geociencias te acerca a la exploración del subsuelo, el petróleo y la energía. Una propuesta para quienes sienten curiosidad por descubrir qué hay debajo de nuestros pies."
     },
     {
       "id": "az-mc-02",
@@ -126,7 +126,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "a",
-      "explicacion": "La Agroinformática aplica herramientas digitales y análisis de datos a la producción agropecuaria."
+      "explicacion": "¡El futuro del campo también es digital! Con Agroinformática podés combinar tu interés por la producción agropecuaria con datos, sensores y herramientas tecnológicas para mejorar los cultivos. Una combinación especialmente interesante para nuestra región."
     },
     {
       "id": "az-mc-03",
@@ -151,7 +151,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "c",
-      "explicacion": "Ciencia de Datos utiliza estadística y herramientas informáticas para encontrar patrones y construir predicciones."
+      "explicacion": "¿Cómo sabe una plataforma qué serie recomendarte o una empresa qué productos podría vender más? Ciencia de Datos te enseña a encontrar patrones y transformar grandes cantidades de información en decisiones."
     },
     {
       "id": "az-mc-06",
@@ -176,7 +176,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "b",
-      "explicacion": "Un actuario aplica matemática, estadística y modelos financieros para evaluar riesgos y calcular primas de seguros."
+      "explicacion": "¡Detrás del precio de un seguro hay mucha matemática! Un actuario calcula probabilidades y riesgos para ayudar a aseguradoras y otras organizaciones a tomar decisiones sobre situaciones futuras."
     },
     {
       "id": "az-mc-07",
@@ -201,7 +201,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "c",
-      "explicacion": "Gestión Deportiva brinda herramientas de administración, planificación y dirección de organizaciones deportivas."
+      "explicacion": "¿Te imaginás trabajando en el club del que sos hincha? Gestión Deportiva te prepara para administrar instituciones, organizar competencias y desarrollar proyectos en el mundo del deporte, más allá de la cancha."
     },
     {
       "id": "az-mc-09",
@@ -226,7 +226,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "a",
-      "explicacion": "Higiene y Seguridad Laboral identifica riesgos y diseña medidas para prevenir accidentes y proteger la salud en el trabajo."
+      "explicacion": "Que todos puedan volver seguros a casa después de trabajar también requiere profesionales. Higiene y Seguridad Laboral te prepara para detectar riesgos y diseñar medidas que prevengan accidentes en distintos entornos laborales."
     },
     {
       "id": "az-mc-10",
@@ -251,7 +251,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "b",
-      "explicacion": "Comercio Internacional aborda importaciones, exportaciones, normativa y negociación con mercados extranjeros."
+      "explicacion": "¡De Azul al mundo! Con Comercio Internacional podés aprender a gestionar exportaciones, negociar con otros mercados y ayudar a que los productos de nuestra región lleguen a nuevos destinos."
     },
     {
       "id": "az-mc-13",
@@ -276,7 +276,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "a",
-      "explicacion": "Gestión Turística aporta herramientas para planificar destinos, servicios y experiencias para visitantes."
+      "explicacion": "Imaginá que tu próximo desafío profesional fuera hacer que más personas descubran Azul. Gestión Turística te brinda herramientas para desarrollar destinos, diseñar experiencias y poner en valor sus atractivos."
     },
     {
       "id": "az-mc-14",
@@ -301,7 +301,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "b",
-      "explicacion": "Educación y Nuevas Tecnologías integra recursos digitales y estrategias pedagógicas para enriquecer la enseñanza."
+      "explicacion": "¿Quién dijo que aprender tiene que ser siempre igual? Educación y Nuevas Tecnologías combina creatividad, pedagogía y herramientas digitales para transformar las experiencias de enseñanza y aprendizaje."
     },
     {
       "id": "az-mc-15",
@@ -326,7 +326,7 @@ export const bancoAzul = {
         }
       ],
       "respuestaCorrecta": "b",
-      "explicacion": "Publicidad pone especial énfasis en la creatividad, los mensajes y las campañas de comunicación de marcas, aunque comparte ámbitos con el marketing."
+      "explicacion": "Pensá en esa publicidad o ese eslogan que nunca pudiste olvidar. Detrás hay profesionales que convierten ideas en mensajes capaces de conectar con el público. Ese es uno de los grandes desafíos de estudiar Publicidad."
     }
   ],
   "Aproximación": [
@@ -337,7 +337,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 1832,
       "unidad": "año",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Azul fue fundada el 16 de diciembre de 1832. En 2026 celebramos sus 194 años de historia."
+      "explicacion": "¡1832! El 16 de diciembre de ese año comenzó una historia que hoy cumple 194 años. Desde Universidad Siglo 21 celebramos junto a toda la comunidad azuleña."
     },
     {
       "id": "az-ap-03",
@@ -346,7 +346,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 1897,
       "unidad": "año",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "El Teatro Español fue inaugurado el 16 de enero de 1897 y forma parte del patrimonio histórico y cultural de Azul."
+      "explicacion": "¡Más de un siglo de historia! El Teatro Español abrió sus puertas en 1897 y sigue siendo uno de los grandes símbolos culturales de Azul."
     },
     {
       "id": "az-ap-04",
@@ -355,7 +355,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 115,
       "unidad": "carreras",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "El material institucional utilizado en la ruleta High School reúne unas 115 propuestas de pregrado, grado y posgrado; la oferta puede actualizarse."
+      "explicacion": "¡Alrededor de 115 propuestas! Entre tecnicaturas, carreras de grado y posgrados, Siglo 21 ofrece caminos para perfiles e intereses muy diferentes. Acercate a nuestro equipo de Azul para descubrir cuáles están disponibles para vos."
     },
     {
       "id": "az-ap-05",
@@ -364,7 +364,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 90000,
       "unidad": "estudiantes",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Según IFC, en 2026 la comunidad de Siglo 21 supera los 90.000 estudiantes."
+      "explicacion": "¡Más de 90.000 estudiantes! Personas de distintos lugares del país que eligieron formarse en Siglo 21. Y en Azul también somos parte de esa comunidad universitaria."
     },
     {
       "id": "az-ap-06",
@@ -373,7 +373,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 320,
       "unidad": "centros",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Siglo 21 informa más de 320 centros en todo el país, que acercan la universidad a distintas localidades."
+      "explicacion": "¡Más de 320 centros! Uno de ellos está acá, en Azul, en avenida 25 de Mayo Norte 409. Queremos que puedas construir tu futuro profesional cerca de tus afectos y de tu ciudad."
     },
     {
       "id": "az-ap-07",
@@ -382,7 +382,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 110000,
       "unidad": "graduados",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Según IFC, en 2026 la universidad supera los 110.000 egresados."
+      "explicacion": "¡Más de 110.000 profesionales graduados! Detrás de esa cifra hay historias de esfuerzo, nuevos proyectos y metas alcanzadas en todo el país."
     },
     {
       "id": "az-ap-11",
@@ -391,7 +391,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 75905,
       "unidad": "habitantes",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Según el Censo 2022, el partido de Azul registra 75.905 habitantes, incluyendo la ciudad cabecera y otras localidades."
+      "explicacion": "¡75.905 habitantes! Según el Censo 2022, esa es la población del partido de Azul, que incluye la ciudad cabecera y las demás localidades. ¡Cuántas historias y futuros por construir!"
     },
     {
       "id": "az-ap-13",
@@ -400,7 +400,7 @@ export const bancoAzul = {
       "respuestaCorrecta": null,
       "unidad": "años",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "El CAU Azul acompaña a quienes desean estudiar sin dejar su ciudad. La antigüedad exacta está pendiente de confirmación institucional.",
+      "explicacion": "Desde nuestro Centro de Aprendizaje Universitario de Azul acompañamos a quienes quieren alcanzar sus metas profesionales sin dejar su ciudad. (Antigüedad pendiente de confirmación institucional.)",
       "pendienteValidacion": true
     },
     {
@@ -410,7 +410,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 27,
       "unidad": "km²",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Un estudio de la Universidad Nacional de La Plata estima unos 27 km² para la ciudad, no para todo el partido."
+      "explicacion": "¡Aproximadamente 27 kilómetros cuadrados! Esa es la superficie urbana estimada de Azul según un estudio de la UNLP. No hay que confundirla con la extensión de todo el partido."
     },
     {
       "id": "az-ap-35",
@@ -419,7 +419,7 @@ export const bancoAzul = {
       "respuestaCorrecta": 421,
       "unidad": "años",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Miguel de Cervantes publicó la primera parte en 1605: en 2026 se cumplen 421 años. Azul es Ciudad Cervantina desde 2007."
+      "explicacion": "¡421 años! En 1605 se publicó la primera parte de Don Quijote de la Mancha. Siglos después, esa obra sigue siendo parte de la identidad cultural de Azul, reconocida como Ciudad Cervantina desde 2007."
     }
   ],
   "Pregunta abierta": [
@@ -427,61 +427,61 @@ export const bancoAzul = {
       "id": "az-pa-01",
       "tipo": "pregunta-abierta",
       "pregunta": "Si tuvieras que recomendar un lugar de Azul a un turista, ¿cuál sería?",
-      "reflexion": "Cada recomendación refleja una forma de conocer la ciudad. Compartir sus atractivos ayuda a valorar y difundir el patrimonio local."
+      "reflexion": "¿Coincide tu elección con la de quienes te acompañan? ¡A veces los mejores recorridos turísticos son los que recomiendan quienes viven en la ciudad!"
     },
     {
       "id": "az-pa-02",
       "tipo": "pregunta-abierta",
       "pregunta": "¿Qué te gustaría que tuviera Azul dentro de diez años?",
-      "reflexion": "Imaginar el futuro permite identificar oportunidades de desarrollo y pensar cómo diferentes profesiones pueden contribuir a la ciudad."
+      "reflexion": "Todo gran proyecto empieza con una idea. Tal vez eso que imaginás para Azul pueda convertirse en el próximo emprendimiento, innovación o aporte de un profesional de la ciudad."
     },
     {
       "id": "az-pa-03",
       "tipo": "pregunta-abierta",
       "pregunta": "¿Qué trabajo elegirías si el sueldo no fuera importante?",
-      "reflexion": "Pensar en lo que disfrutamos ayuda a descubrir intereses y posibles caminos profesionales."
+      "reflexion": "¡Qué interesante sería poder elegir solo por lo que disfrutamos! Tu respuesta puede darte una pista sobre qué profesión o proyecto te gustaría explorar."
     },
     {
       "id": "az-pa-04",
       "tipo": "pregunta-abierta",
       "pregunta": "¿Qué trabajo sentís que no podrías hacer nunca?",
-      "reflexion": "Reconocer nuestras preferencias y límites también ayuda a tomar decisiones sobre qué estudiar o en qué trabajar."
+      "reflexion": "¡También vale saber lo que no nos gusta! Descartar opciones puede acercarte a descubrir una profesión que realmente disfrutes."
     },
     {
       "id": "az-pa-05",
       "tipo": "pregunta-abierta",
       "pregunta": "¿Qué preferirías: tener más tiempo libre o ganar más dinero?",
-      "reflexion": "Cada persona tiene prioridades diferentes. Elegir una carrera y una modalidad de estudio también implica pensar en el estilo de vida deseado."
+      "reflexion": "¿Y si pudieras encontrar un equilibrio entre las dos cosas? Al pensar en tu futuro profesional, también vale preguntarte cómo querés que sea tu vida fuera del trabajo."
     },
     {
       "id": "az-pa-06",
       "tipo": "pregunta-abierta",
       "pregunta": "¿Qué problema del mundo te gustaría ayudar a resolver?",
-      "reflexion": "Muchas profesiones surgen para responder a necesidades reales. Ese problema puede ser un punto de partida para descubrir una vocación."
+      "reflexion": "¡El mundo necesita personas con ganas de mejorar las cosas! Sea en salud, educación, tecnología o ambiente, tu profesión puede ser una herramienta para contribuir a ese cambio."
     },
     {
       "id": "az-pa-07",
       "tipo": "pregunta-abierta",
       "pregunta": "Si pudieras aprender algo nuevo de un día para el otro, ¿qué elegirías?",
-      "reflexion": "La curiosidad es un motor de aprendizaje. Siempre hay oportunidades para incorporar habilidades nuevas."
+      "reflexion": "¡Lástima que todavía no inventaron la descarga instantánea de conocimientos! Pero siempre podemos empezar a aprender algo nuevo, a nuestro ritmo y desde donde estamos."
     },
     {
       "id": "az-pa-08",
       "tipo": "pregunta-abierta",
       "pregunta": "Si pudieras eliminar una tarea de tu vida para siempre, ¿cuál sería?",
-      "reflexion": "Identificar tareas repetitivas o incómodas puede inspirar soluciones creativas, tecnológicas y nuevos emprendimientos."
+      "reflexion": "¿Y si alguien inventara una solución para esa tarea? Muchas ideas de negocio y avances tecnológicos empiezan justamente con una situación cotidiana que queremos resolver."
     },
     {
       "id": "az-pa-15",
       "tipo": "pregunta-abierta",
       "pregunta": "¿Qué tradición de Azul te gustaría que nunca se perdiera?",
-      "reflexion": "Las tradiciones construyen identidad y transmiten historias entre generaciones. Preservarlas fortalece el sentido de pertenencia."
+      "reflexion": "Las tradiciones nos conectan con quienes estuvieron antes y con quienes vendrán después. ¡Qué lindo celebrar juntos aquello que hace especial a Azul!"
     },
     {
       "id": "az-pa-31",
       "tipo": "pregunta-abierta",
       "pregunta": "¿Qué tiene Azul que la hace diferente de otras ciudades?",
-      "reflexion": "Cada ciudad tiene su identidad. Reconocer lo que distingue a Azul ayuda a valorar sus oportunidades, su cultura y su comunidad."
+      "reflexion": "¡Cada ciudad tiene algo que la hace única! Hoy celebramos esas pequeñas y grandes cosas que hacen que Azul sea mucho más que un punto en el mapa."
     }
   ],
   "Carrera misteriosa": [
@@ -498,7 +498,7 @@ export const bancoAzul = {
         "Martillero, Corredor Público y Corredor Inmobiliario"
       ],
       "respuestaCorrecta": "Martillero, Corredor Público y Corredor Inmobiliario",
-      "explicacion": "Esta formación aborda operaciones inmobiliarias, tasaciones y subastas, conforme a los requisitos profesionales aplicables."
+      "explicacion": "¿Te imaginás trabajando en el mundo inmobiliario o dirigiendo una subasta? Esta formación te prepara para conocer el valor de las propiedades y gestionar operaciones inmobiliarias, según los requisitos profesionales aplicables."
     },
     {
       "id": "az-cm-02",
@@ -513,7 +513,7 @@ export const bancoAzul = {
         "Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos"
       ],
       "respuestaCorrecta": "Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos",
-      "explicacion": "La carrera integra diseño y desarrollo técnico para construir experiencias de juego interactivas."
+      "explicacion": "¡Tu próximo videojuego favorito podría haber sido creado por vos! Con esta tecnicatura de Siglo 21 podés aprender a diseñar mundos, desarrollar mecánicas y convertir tus ideas en experiencias interactivas."
     },
     {
       "id": "az-cm-03",
@@ -528,7 +528,7 @@ export const bancoAzul = {
         "Licenciatura en Criminología y Seguridad"
       ],
       "respuestaCorrecta": "Licenciatura en Criminología y Seguridad",
-      "explicacion": "La criminología analiza el fenómeno delictivo y aporta herramientas para la prevención y la seguridad."
+      "explicacion": "¿Te atrapan las historias de investigación criminal? Criminología y Seguridad te permite estudiar por qué ocurren los delitos y desarrollar estrategias de prevención para contribuir a comunidades más seguras."
     },
     {
       "id": "az-cm-04",
@@ -543,7 +543,7 @@ export const bancoAzul = {
         "Tecnicatura en Dirección de Protocolo, Organización de Eventos y Relaciones Públicas"
       ],
       "respuestaCorrecta": "Tecnicatura en Dirección de Protocolo, Organización de Eventos y Relaciones Públicas",
-      "explicacion": "Esta formación combina la planificación de eventos, el ceremonial y la comunicación institucional."
+      "explicacion": "¡Detrás de una fiesta como esta hay muchísimo trabajo! Con esta tecnicatura podés aprender a organizar desde celebraciones y congresos hasta grandes encuentros institucionales."
     },
     {
       "id": "az-cm-05",
@@ -558,7 +558,7 @@ export const bancoAzul = {
         "Licenciatura en Gestión de Recursos Humanos"
       ],
       "respuestaCorrecta": "Licenciatura en Gestión de Recursos Humanos",
-      "explicacion": "Recursos Humanos aborda selección, capacitación, desarrollo de equipos y gestión del talento."
+      "explicacion": "¿Te gusta conectar con las personas y ayudarlas a desarrollar su potencial? Gestión de Recursos Humanos te prepara para seleccionar talentos, formar equipos y mejorar la experiencia de quienes trabajan en una organización."
     },
     {
       "id": "az-cm-06",
@@ -573,7 +573,7 @@ export const bancoAzul = {
         "Licenciatura en Logística Global"
       ],
       "respuestaCorrecta": "Licenciatura en Logística Global",
-      "explicacion": "Logística Global planifica operaciones de transporte, almacenamiento y distribución."
+      "explicacion": "¿Alguna vez pensaste en todo lo que pasa antes de que una compra llegue a tu casa? Logística Global te prepara para coordinar cada etapa de ese recorrido, desde el almacenamiento hasta la entrega."
     },
     {
       "id": "az-cm-07",
@@ -588,7 +588,7 @@ export const bancoAzul = {
         "Licenciatura en Finanzas"
       ],
       "respuestaCorrecta": "Licenciatura en Finanzas",
-      "explicacion": "Finanzas aporta herramientas para analizar inversiones, gestionar recursos y evaluar riesgos."
+      "explicacion": "¿Qué hay detrás de una buena decisión de inversión? Con Finanzas podés aprender a interpretar mercados, evaluar riesgos y gestionar recursos para que personas y empresas planifiquen su futuro económico."
     },
     {
       "id": "az-cm-08",
@@ -603,7 +603,7 @@ export const bancoAzul = {
         "Licenciatura en Psicopedagogía"
       ],
       "respuestaCorrecta": "Licenciatura en Psicopedagogía",
-      "explicacion": "La Psicopedagogía estudia el aprendizaje y promueve estrategias de acompañamiento e intervención."
+      "explicacion": "No todos aprendemos de la misma manera. Psicopedagogía te permite comprender esas diferencias y acompañar a las personas para que puedan desarrollar sus posibilidades de aprendizaje."
     },
     {
       "id": "az-cm-09",
@@ -618,7 +618,7 @@ export const bancoAzul = {
         "Licenciatura en Inteligencia de Negocios Digitales"
       ],
       "respuestaCorrecta": "Licenciatura en Inteligencia de Negocios Digitales",
-      "explicacion": "Esta carrera integra datos, tecnología y estrategia para mejorar la toma de decisiones empresariales."
+      "explicacion": "¡Los datos también pueden hacer crecer un negocio! Esta carrera combina tecnología y estrategia para descubrir oportunidades que quizás las empresas todavía no están viendo."
     },
     {
       "id": "az-cm-10",
@@ -633,7 +633,7 @@ export const bancoAzul = {
         "Licenciatura en Diseño Industrial"
       ],
       "respuestaCorrecta": "Licenciatura en Diseño Industrial",
-      "explicacion": "Diseño Industrial combina creatividad, funcionalidad y conocimientos técnicos para desarrollar productos."
+      "explicacion": "Desde una silla hasta un objeto que todavía nadie inventó: Diseño Industrial te permite transformar ideas en productos útiles, atractivos y posibles de fabricar."
     }
   ],
   "Desafío rápido": [
@@ -642,70 +642,70 @@ export const bancoAzul = {
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Inventá un eslogan publicitario para la ciudad de Azul.",
-      "explicacion": "Un buen eslogan comunica la identidad de un lugar en pocas palabras. Es una herramienta habitual de la publicidad."
+      "explicacion": "¡Un creativo publicitario en acción! Con un buen eslogan podés transmitir en pocas palabras todo eso que hace especial a Azul."
     },
     {
       "id": "az-dr-02",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Definí Azul en tres palabras.",
-      "explicacion": "Cada persona vive la ciudad de una manera distinta. Sus palabras reflejan recuerdos, experiencias e identidad."
+      "explicacion": "¡Tres palabras y un montón de historia! Seguro que cada azuleño tiene una combinación distinta para describir su ciudad."
     },
     {
       "id": "az-dr-03",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá una carrera que comience con la misma letra que tu nombre.",
-      "explicacion": "Explorar la oferta universitaria permite descubrir carreras que quizás todavía no conocías."
+      "explicacion": "¡Seguro hay más opciones de las que imaginás! En Siglo 21 tenemos propuestas desde Abogacía hasta Tecnología. ¿Qué otras carreras se le ocurren al público?"
     },
     {
       "id": "az-dr-05",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres excusas típicas para no estudiar.",
-      "explicacion": "El tiempo, el trabajo y las responsabilidades suelen ser obstáculos reales. Una modalidad flexible puede ayudar a organizar el estudio."
+      "explicacion": "¿El trabajo, los horarios o la falta de tiempo? Son dificultades muy reales. En Siglo 21 te ayudamos a conocer modalidades que puedan adaptarse a tu rutina para que estudiar sea una posibilidad."
     },
     {
       "id": "az-dr-07",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres profesiones que podrían trabajar dentro de una misma empresa.",
-      "explicacion": "Por ejemplo, contadores, especialistas en marketing y profesionales de recursos humanos. Las organizaciones necesitan equipos diversos."
+      "explicacion": "¡Un contador, una especialista en marketing y un profesional de recursos humanos podrían ser compañeros de trabajo! Las empresas necesitan talentos de distintas áreas para crecer."
     },
     {
       "id": "az-dr-17",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres cosas que todo azuleño debería conocer.",
-      "explicacion": "Por ejemplo, el Teatro Español, Casa Ronco y el Parque Municipal. Conocer la ciudad fortalece su identidad."
+      "explicacion": "¿Aparecieron el Teatro Español, Casa Ronco o el Parque Municipal? ¡Seguro que entre todos podemos armar una lista mucho más larga de lo que hace especial a Azul!"
     },
     {
       "id": "az-dr-22",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres profesiones que podrían trabajar en la organización de esta fiesta.",
-      "explicacion": "Por ejemplo, organizadores de eventos, comunicadores y especialistas en seguridad. Una celebración requiere trabajo en equipo."
+      "explicacion": "¡Organizadores de eventos, comunicadores y profesionales de seguridad son solo algunos ejemplos! Una fiesta como la de hoy reúne muchas profesiones trabajando en equipo."
     },
     {
       "id": "az-dr-34",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres habilidades que debería tener cualquier profesional.",
-      "explicacion": "La comunicación, la adaptación y el trabajo en equipo son ejemplos de habilidades útiles en muchas profesiones."
+      "explicacion": "¿Comunicación, creatividad, capacidad de adaptarse? Los conocimientos técnicos son importantes, pero estas habilidades también pueden marcar una gran diferencia en tu futuro profesional."
     },
     {
       "id": "az-dr-39",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres lugares de Azul que visitarías con alguien que viene por primera vez.",
-      "explicacion": "El patrimonio cultural, los espacios verdes y los lugares de encuentro ofrecen distintas formas de descubrir Azul."
+      "explicacion": "¡Ya tenemos el comienzo de un recorrido turístico por Azul! Nadie mejor que quienes conocen la ciudad para compartir sus lugares favoritos."
     },
     {
       "id": "az-dr-40",
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres cosas que te motivarían a empezar una carrera universitaria.",
-      "explicacion": "El crecimiento personal, nuevas oportunidades y la posibilidad de cumplir un sueño son motivaciones frecuentes."
+      "explicacion": "¿Crecer profesionalmente, cumplir un sueño o abrir nuevas oportunidades? Cada persona tiene su propia motivación. En nuestro Centro de Aprendizaje Universitario de Azul podemos acompañarte a dar ese primer paso."
     }
   ]
 };
