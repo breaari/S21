@@ -12,6 +12,9 @@ const {
 } = require(
   "../services/googleSheetsService",
 );
+// La pantalla pública solo necesita el identificador, nombre y estado.
+const participantePublico = (p) => p ? ({ id: p.id, nombre: p.nombre, estado: p.estado }) : null;
+
 /* =========================================================
    PARTICIPAR
 ========================================================= */
@@ -63,6 +66,7 @@ const siguienteRuletaQRHandler = (
     return res.status(200).json({
       ok: true,
       ...resultado,
+      participante: participantePublico(resultado.participante),
     });
   } catch (error) {
     console.error(
@@ -91,7 +95,7 @@ const iniciarRuletaQRHandler = (
 
     return res.status(200).json({
       ok: true,
-      participante,
+      participante: participantePublico(participante),
     });
   } catch (error) {
     console.error(
@@ -120,7 +124,7 @@ const finalizarRuletaQRHandler = (
 
     return res.status(200).json({
       ok: true,
-      participante,
+      participante: participantePublico(participante),
     });
   } catch (error) {
     console.error(
