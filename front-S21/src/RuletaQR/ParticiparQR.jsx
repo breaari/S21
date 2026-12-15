@@ -10,6 +10,44 @@ const API_URL =
       ? "https://back.universidadsiglo21online.com"
       : `http://${window.location.hostname}:3003`;
 
+const ESTUDIOS = ["¡Sí! Completos 🙌", "Sí, pero incompletos 📚", "Aún no 🌱"];
+const INTERES = ["¡Sí! 🚀", "Lo estoy evaluando 🤔", "No por el momento 🙂"];
+const TIPOS = ["Tecnicatura", "Licenciatura", "Curso corto", "Diplomatura", "Todavía no lo sé"];
+const AREAS = [
+  "Tecnología",
+  "Negocios y Administración",
+  "Derecho",
+  "Salud y Bienestar",
+  "Diseño y Comunicación",
+  "Educación",
+  "Ambiente y Sustentabilidad",
+  "Industria",
+  "Otra",
+  "Todavía no lo sé",
+];
+const SIN_INTERES = INTERES[2];
+const NO_SE = "Todavía no lo sé";
+
+function OpcionesQR({ titulo, opciones, seleccion, onSelect, multiple = false }) {
+  return (
+    <fieldset className="qr-segment-question">
+      <legend>{titulo}</legend>
+      <div className="qr-segment-options">
+        {opciones.map((opcion) => {
+          const activa = multiple ? seleccion.includes(opcion) : seleccion === opcion;
+          return (
+            <button key={opcion} type="button" aria-pressed={activa}
+              className={activa ? "qr-segment-option selected" : "qr-segment-option"}
+              onClick={() => onSelect(opcion)}>
+              {opcion}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
 export function ParticiparQR() {
   const [form, setForm] = useState({
     nombre: "",
@@ -17,6 +55,10 @@ export function ParticiparQR() {
     correo: "",
     telefono: "",
     localidad: "",
+    estudiosUniversitarios: "",
+    interesFormacion: "",
+    areasInteres: [],
+    tipoFormacion: "",
   });
 
   const [enviando, setEnviando] = useState(false);
@@ -34,10 +76,38 @@ export function ParticiparQR() {
     setError("");
   };
 
+  const seleccionar = (campo, valor) => {
+    setForm((prev) => ({
+      ...prev,
+      [campo]: valor,
+      ...(campo === "interesFormacion" && valor === SIN_INTERES
+        ? { areasInteres: [], tipoFormacion: "" }
+        : {}),
+    }));
+    setError("");
+  };
+
+  const toggleArea = (area) => {
+    setForm((prev) => {
+      if (area === NO_SE) {
+        return { ...prev, areasInteres: prev.areasInteres.includes(area) ? [] : [area] };
+      }
+      const otras = prev.areasInteres.filter((item) => item !== NO_SE);
+      return { ...prev, areasInteres: otras.includes(area)
+        ? otras.filter((item) => item !== area)
+        : [...otras, area] };
+    });
+    setError("");
+  };
+
+  const requiereDetalle = Boolean(form.interesFormacion) && form.interesFormacion !== SIN_INTERES;
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const camposCompletos = Object.values(form).every((valor) => valor.trim());
+    const camposCompletos = ["nombre", "apellido", "correo", "telefono", "localidad",
+      "estudiosUniversitarios", "interesFormacion"].every((campo) => form[campo].trim())
+      && (!requiereDetalle || (form.areasInteres.length > 0 && form.tipoFormacion));
 
     if (!camposCompletos) {
       setError("Completá todos los campos.");
@@ -184,6 +254,24 @@ export function ParticiparQR() {
                 autoComplete="address-level2"
               />
             </label>
+
+            <OpcionesQR titulo="¿Tenés estudios universitarios?" opciones={ESTUDIOS}
+              seleccion={form.estudiosUniversitarios}
+              onSelect={(valor) => seleccionar("estudiosUniversitarios", valor)} />
+
+            <OpcionesQR titulo="¿Te gustaría seguir formándote para crecer profesionalmente?"
+              opciones={INTERES} seleccion={form.interesFormacion}
+              onSelect={(valor) => seleccionar("interesFormacion", valor)} />
+
+            {requiereDetalle && (
+              <>
+                <OpcionesQR titulo="De ser así, ¿qué áreas te interesan?" opciones={AREAS}
+                  seleccion={form.areasInteres} onSelect={toggleArea} multiple />
+                <OpcionesQR titulo="¿Qué tipo de formación te interesa?" opciones={TIPOS}
+                  seleccion={form.tipoFormacion}
+                  onSelect={(valor) => seleccionar("tipoFormacion", valor)} />
+              </>
+            )}
 
             {error && <p className="qr-form-error">{error}</p>}
 
