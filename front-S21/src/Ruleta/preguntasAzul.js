@@ -1,7 +1,6 @@
 // Banco aprobado para el aniversario de Azul (diciembre 2026).
-// AP13 requiere confirmar la antigüedad del CAU; no se juega hasta completar su respuesta.
+// AP13: antigüedad calculada desde noviembre de 2016, fecha aportada en la revisión.
 // Las cifras institucionales provienen del banco High School y de IFC 2026.
-// Superficie urbana: https://sedici.unlp.edu.ar/handle/10915/189306
 // Población: https://www.argentina.gob.ar/node/216966
 // Teatro: https://teatroespanoldeazul.com/120-anos/
 export const bancoAzul = {
@@ -397,20 +396,19 @@ export const bancoAzul = {
       "id": "az-ap-13",
       "tipo": "aproximacion",
       "pregunta": "¿Hace cuántos años que Universidad Siglo 21 tiene presencia en Azul?",
-      "respuestaCorrecta": null,
+      "respuestaCorrecta": 10,
       "unidad": "años",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "Desde nuestro Centro de Aprendizaje Universitario de Azul acompañamos a quienes quieren alcanzar sus metas profesionales sin dejar su ciudad. (Antigüedad pendiente de confirmación institucional.)",
-      "pendienteValidacion": true
+      "explicacion": "¡Ya son 10 años de presencia en Azul! Desde febrero de 2026, nuestro Centro de Aprendizaje Universitario transita una nueva etapa de gestión, fortaleciendo su vínculo con la comunidad azuleña."
     },
     {
       "id": "az-ap-27b",
       "tipo": "aproximacion",
-      "pregunta": "¿Qué superficie tiene aproximadamente la ciudad de Azul, en kilómetros cuadrados?",
-      "respuestaCorrecta": 27,
+      "pregunta": "¿Cuántos kilómetros cuadrados abarca el partido de Azul?",
+      "respuestaCorrecta": 6615,
       "unidad": "km²",
       "cantidadMinimaRespuestas": 2,
-      "explicacion": "¡Aproximadamente 27 kilómetros cuadrados! Esa es la superficie urbana estimada de Azul según un estudio de la UNLP. No hay que confundirla con la extensión de todo el partido."
+      "explicacion": "¡6.615 kilómetros cuadrados! ¿Sabías que el partido de Azul tiene una superficie más de 30 veces mayor que la Ciudad de Buenos Aires?"
     },
     {
       "id": "az-ap-35",
@@ -427,7 +425,7 @@ export const bancoAzul = {
       "id": "az-pa-01",
       "tipo": "pregunta-abierta",
       "pregunta": "Si tuvieras que recomendar un lugar de Azul a un turista, ¿cuál sería?",
-      "reflexion": "¿Coincide tu elección con la de quienes te acompañan? ¡A veces los mejores recorridos turísticos son los que recomiendan quienes viven en la ciudad!"
+      "reflexion": "¡A veces los mejores recorridos turísticos son los que recomiendan quienes viven en la ciudad!"
     },
     {
       "id": "az-pa-02",
@@ -656,7 +654,7 @@ export const bancoAzul = {
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá una carrera que comience con la misma letra que tu nombre.",
-      "explicacion": "¡Seguro hay más opciones de las que imaginás! En Siglo 21 tenemos propuestas desde Abogacía hasta Tecnología. ¿Qué otras carreras se le ocurren al público?"
+      "explicacion": "¡Seguro hay más opciones de las que imaginás! En Siglo 21 tenemos propuestas desde Abogacía hasta Tecnología."
     },
     {
       "id": "az-dr-05",
@@ -705,7 +703,7 @@ export const bancoAzul = {
       "tipo": "desafio-rapido",
       "segundos": 10,
       "pregunta": "Nombrá tres cosas que te motivarían a empezar una carrera universitaria.",
-      "explicacion": "¿Crecer profesionalmente, cumplir un sueño o abrir nuevas oportunidades? Cada persona tiene su propia motivación. En nuestro Centro de Aprendizaje Universitario de Azul podemos acompañarte a dar ese primer paso."
+      "explicacion": "¿Crecer profesionalmente, cumplir un sueño o abrir nuevas oportunidades? Cada persona tiene su propia motivación."
     }
   ]
 };
