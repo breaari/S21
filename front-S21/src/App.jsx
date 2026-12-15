@@ -19,6 +19,7 @@ import { preguntasStudents } from "./Ruleta/preguntasStudents";
 import { preguntasHighSchool } from "./Ruleta/preguntasHighschool";
 import { ParticiparQR } from "./RuletaQR/ParticiparQR";
 import { GirarQR } from "./RuletaQR/GirarQR";
+import { preguntasAzul } from "./Ruleta/preguntasAzul";
 import { Memotest } from "./Memotest/Memotest";
 import { CaminoAccenture } from "./CaminoAccenture/CaminoAccenture";
 
@@ -56,6 +57,7 @@ function App() {
 
         <Route path="/ruleta/qr/participar" element={<ParticiparQR />} />
         <Route path="/ruleta/qr/girar" element={<GirarQR />} />
+        <Route path="/ruleta/qr/girar/azul" element={<GirarQR preguntasPorCategoria={preguntasAzul} edicionAzul />} />
 
         <Route path="/memotest" element={<Memotest />} />
         <Route path="/accenture/camino" element={<CaminoAccenture />} />
